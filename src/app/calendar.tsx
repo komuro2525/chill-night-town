@@ -15,13 +15,13 @@ import { StarField } from "@/components/summary-parts";
 import { LightColor, Spacing } from "@/constants/theme";
 import { useSettings } from "@/contexts/SettingsContext";
 import { calendarRepo, eventRepo, townProgressRepo } from "@/db/repositories";
-import type { TownWithProgress } from "@/db/repositories/townProgressRepo";
 import type {
   DayDetail,
   DayMark,
   MonthSummary,
   OverallSummary,
 } from "@/db/repositories/calendarRepo";
+import type { TownWithProgress } from "@/db/repositories/townProgressRepo";
 import {
   getAlbumStage,
   getMonthGrid,
@@ -80,7 +80,9 @@ export default function CalendarScreen() {
       const [markList, sum, evDates] = await Promise.all([
         calendarRepo.getMonthMarks(start, end),
         calendarRepo.getMonthSummary(start, end),
-        user ? eventRepo.getEventDatesInRange(user.id, start, end) : Promise.resolve<string[]>([]),
+        user
+          ? eventRepo.getEventDatesInRange(user.id, start, end)
+          : Promise.resolve<string[]>([]),
       ]);
       setMarks(new Map(markList.map((m) => [m.studyDate, m])));
       setSummary(sum);
@@ -185,30 +187,33 @@ export default function CalendarScreen() {
     <View style={styles.container}>
       {/* 初めてカレンダーを開いたとき一度だけ、この機能の説明を出す */}
       <FeatureTutorial featureKey="calendar" />
-      <ScrollView contentContainerStyle={styles.scroll}>
+      <ScrollView
+        contentInsetAdjustmentBehavior="automatic"
+        contentContainerStyle={styles.scroll}
+      >
         {/* 月の切り替え。通算（これまで）は月に依存しないため出さない */}
         {tab !== "overall" ? (
-        <View style={styles.monthBar}>
-          <Pressable
-            onPress={() => setYm((p) => shiftMonth(p.year, p.month, -1))}
-            hitSlop={10}
-            accessibilityLabel="前の月"
-            style={({ pressed }) => [styles.arrow, pressed && styles.pressed]}
-          >
-            <Text style={styles.arrowText}>‹</Text>
-          </Pressable>
-          <Text style={styles.monthLabel}>
-            {ym.year}年 {ym.month}月
-          </Text>
-          <Pressable
-            onPress={() => setYm((p) => shiftMonth(p.year, p.month, 1))}
-            hitSlop={10}
-            accessibilityLabel="次の月"
-            style={({ pressed }) => [styles.arrow, pressed && styles.pressed]}
-          >
-            <Text style={styles.arrowText}>›</Text>
-          </Pressable>
-        </View>
+          <View style={styles.monthBar}>
+            <Pressable
+              onPress={() => setYm((p) => shiftMonth(p.year, p.month, -1))}
+              hitSlop={10}
+              accessibilityLabel="前の月"
+              style={({ pressed }) => [styles.arrow, pressed && styles.pressed]}
+            >
+              <Text style={styles.arrowText}>‹</Text>
+            </Pressable>
+            <Text style={styles.monthLabel}>
+              {ym.year}年 {ym.month}月
+            </Text>
+            <Pressable
+              onPress={() => setYm((p) => shiftMonth(p.year, p.month, 1))}
+              hitSlop={10}
+              accessibilityLabel="次の月"
+              style={({ pressed }) => [styles.arrow, pressed && styles.pressed]}
+            >
+              <Text style={styles.arrowText}>›</Text>
+            </Pressable>
+          </View>
         ) : (
           /* 月バーを消すと画面が上に詰まるため、同じ高さの余白で位置を揃える */
           <View style={styles.monthBarPlaceholder} />
@@ -224,7 +229,9 @@ export default function CalendarScreen() {
               accessibilityLabel={t.label}
               accessibilityState={{ selected: tab === t.key }}
             >
-              <Text style={[styles.segText, tab === t.key && styles.segTextActive]}>
+              <Text
+                style={[styles.segText, tab === t.key && styles.segTextActive]}
+              >
                 {t.label}
               </Text>
             </Pressable>
@@ -233,86 +240,93 @@ export default function CalendarScreen() {
 
         <GestureDetector gesture={swipeTabs}>
           <View style={styles.swipeArea}>
-        {tab === "calendar" ? (
-          <View style={styles.sky}>
-            {/* その月に学習した夜の数に応じて灯る星（要件4.2）。
+            {tab === "calendar" ? (
+              <View style={styles.sky}>
+                {/* その月に学習した夜の数に応じて灯る星（要件4.2）。
                 月の一覧の全面に、マスの背面として敷く */}
-            <StarField
-              stage={getAlbumStage(summary?.nightCount ?? 0, "monthly")}
-              seed={skySeed}
-            />
+                <StarField
+                  stage={getAlbumStage(summary?.nightCount ?? 0, "monthly")}
+                  seed={skySeed}
+                />
 
-            {/* 曜日の見出し */}
-            <View style={styles.weekRow}>
-              {WEEKDAYS.map((w, i) => (
-                <Text
-                  key={w}
-                  style={[
-                    styles.weekday,
-                    i === 0 && styles.sunday,
-                    i === 6 && styles.saturday,
-                  ]}
-                >
-                  {w}
-                </Text>
-              ))}
-            </View>
+                {/* 曜日の見出し */}
+                <View style={styles.weekRow}>
+                  {WEEKDAYS.map((w, i) => (
+                    <Text
+                      key={w}
+                      style={[
+                        styles.weekday,
+                        i === 0 && styles.sunday,
+                        i === 6 && styles.saturday,
+                      ]}
+                    >
+                      {w}
+                    </Text>
+                  ))}
+                </View>
 
-            {/* 日付グリッド */}
-            <View style={styles.grid}>
-              {grid.map((cell, i) => {
-                if (cell === null)
-                  return <View key={`b${i}`} style={styles.cell} />;
-                const mark = marks.get(cell.dateKey);
-                const isToday = cell.dateKey === todayKey;
-                // 予定がある日は数字を灯り色にする（4章）
-                const hasEvent = eventDates.has(cell.dateKey);
-                return (
-                  <Pressable
-                    key={cell.dateKey}
-                    onPress={() => void openDay(cell.dateKey)}
-                    style={({ pressed }) => [
-                      styles.cell,
-                      pressed && styles.pressed,
-                    ]}
-                  >
-                    <View style={[styles.cellInner, isToday && styles.cellToday]}>
-                      <Text
-                        style={[
-                          styles.dayNum,
-                          isToday && styles.dayNumToday,
-                          hasEvent && styles.dayNumEvent,
+                {/* 日付グリッド */}
+                <View style={styles.grid}>
+                  {grid.map((cell, i) => {
+                    if (cell === null)
+                      return <View key={`b${i}`} style={styles.cell} />;
+                    const mark = marks.get(cell.dateKey);
+                    const isToday = cell.dateKey === todayKey;
+                    // 予定がある日は数字を灯り色にする（4章）
+                    const hasEvent = eventDates.has(cell.dateKey);
+                    return (
+                      <Pressable
+                        key={cell.dateKey}
+                        onPress={() => void openDay(cell.dateKey)}
+                        style={({ pressed }) => [
+                          styles.cell,
+                          pressed && styles.pressed,
                         ]}
                       >
-                        {cell.day}
-                      </Text>
-                      {/* 記録のある日: 天気の絵文字。無い天気なら小さなドット */}
-                      {mark ? (
-                        mark.weatherEmoji ? (
-                          <Text style={styles.mark}>{mark.weatherEmoji}</Text>
-                        ) : (
-                          <View style={styles.dot} />
-                        )
-                      ) : (
-                        <View style={styles.markPlaceholder} />
-                      )}
-                    </View>
-                  </Pressable>
-                );
-              })}
-            </View>
-          </View>
-        ) : tab === "summary" ? (
-          /* 月次サマリー・天気アルバム（要件4.2） */
-          <MonthSummaryCard
-            summary={summary}
-            reviewMessage={reviewMessage}
-            skySeed={skySeed}
-          />
-        ) : (
-          /* 通算のふりかえり（要件4.4） */
-          <OverallSummaryCard summary={overall} towns={towns} />
-        )}
+                        <View
+                          style={[
+                            styles.cellInner,
+                            isToday && styles.cellToday,
+                          ]}
+                        >
+                          <Text
+                            style={[
+                              styles.dayNum,
+                              isToday && styles.dayNumToday,
+                              hasEvent && styles.dayNumEvent,
+                            ]}
+                          >
+                            {cell.day}
+                          </Text>
+                          {/* 記録のある日: 天気の絵文字。無い天気なら小さなドット */}
+                          {mark ? (
+                            mark.weatherEmoji ? (
+                              <Text style={styles.mark}>
+                                {mark.weatherEmoji}
+                              </Text>
+                            ) : (
+                              <View style={styles.dot} />
+                            )
+                          ) : (
+                            <View style={styles.markPlaceholder} />
+                          )}
+                        </View>
+                      </Pressable>
+                    );
+                  })}
+                </View>
+              </View>
+            ) : tab === "summary" ? (
+              /* 月次サマリー・天気アルバム（要件4.2） */
+              <MonthSummaryCard
+                summary={summary}
+                reviewMessage={reviewMessage}
+                skySeed={skySeed}
+              />
+            ) : (
+              /* 通算のふりかえり（要件4.4） */
+              <OverallSummaryCard summary={overall} towns={towns} />
+            )}
           </View>
         </GestureDetector>
       </ScrollView>
@@ -331,7 +345,6 @@ export default function CalendarScreen() {
     </View>
   );
 }
-
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: "#05070f" },

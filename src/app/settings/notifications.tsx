@@ -1,5 +1,5 @@
-import { Alert, Linking, ScrollView, StyleSheet, Switch } from "react-native";
 import { useState } from "react";
+import { Alert, Linking, ScrollView, StyleSheet, Switch } from "react-native";
 
 import {
   EditFieldModal,
@@ -11,11 +11,11 @@ import { ThemedView } from "@/components/themed-view";
 import { Spacing } from "@/constants/theme";
 import { useSettings } from "@/contexts/SettingsContext";
 import { settingsRepo } from "@/db/repositories";
+import { refreshNotifications } from "@/lib/notification-sync";
 import {
   ensureNotificationPermission,
   isNotificationAvailable,
 } from "@/lib/notifications";
-import { refreshNotifications } from "@/lib/notification-sync";
 import { validateNotificationTime } from "@/lib/validation";
 
 // 通知の設定（要件10.3 / 10.13 / 12章）。設定画面（S8）から開く下位画面。
@@ -164,7 +164,10 @@ export default function NotificationSettingsScreen() {
 
   return (
     <ThemedView style={styles.container}>
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView
+        contentInsetAdjustmentBehavior="automatic"
+        contentContainerStyle={styles.content}
+      >
         {/* まとめてONにする入口。状態は持たないので、3つともONのときは出さない */}
         {allEnabled ? null : (
           <SettingSection>

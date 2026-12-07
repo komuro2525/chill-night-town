@@ -16,12 +16,19 @@ export default function HelpScreen() {
 
   return (
     <ThemedView style={styles.container}>
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView
+        contentInsetAdjustmentBehavior="automatic"
+        contentContainerStyle={styles.content}
+      >
         <SettingSection
           title="各機能の説明"
           footer="はじめてのときに出た案内を、いつでも読み返せます。項目を選ぶとその説明が開きます。"
         >
-          <SettingRow first label="最初から見る" onPress={() => setTutorialAt(0)} />
+          <SettingRow
+            first
+            label="最初から見る"
+            onPress={() => setTutorialAt(0)}
+          />
           {TUTORIAL_PAGES.map((page, i) => (
             <SettingRow
               key={page.key}

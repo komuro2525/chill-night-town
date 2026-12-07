@@ -1,5 +1,11 @@
 import { useCallback } from "react";
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from "react-native";
+import {
+  ActivityIndicator,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  View,
+} from "react-native";
 
 import { FeatureTutorial } from "@/components/feature-tutorial";
 import { ThemedText } from "@/components/themed-text";
@@ -43,8 +49,15 @@ export default function NpcScreen() {
     <ThemedView style={styles.container}>
       {/* 初めて「夜の住人」を開いたとき一度だけ、この機能の説明を出す */}
       <FeatureTutorial featureKey="npc" />
-      <ScrollView contentContainerStyle={styles.content}>
-        <ThemedText type="small" themeColor="textSecondary" style={styles.intro}>
+      <ScrollView
+        contentInsetAdjustmentBehavior="automatic"
+        contentContainerStyle={styles.content}
+      >
+        <ThemedText
+          type="small"
+          themeColor="textSecondary"
+          style={styles.intro}
+        >
           {selectedTown
             ? `${selectedTown.town.name}には、夜ごとに言葉を添えてくれる住人がいます。誰の声で過ごすか選べます。ほかの街の住人には、その街を訪れたときに会えます。`
             : "街にはそれぞれ、夜ごとに言葉を添えてくれる住人がいます。"}
@@ -77,7 +90,11 @@ export default function NpcScreen() {
                   )}
                 </View>
                 {npc.description ? (
-                  <ThemedText type="small" themeColor="textSecondary" style={styles.desc}>
+                  <ThemedText
+                    type="small"
+                    themeColor="textSecondary"
+                    style={styles.desc}
+                  >
                     {npc.description}
                   </ThemedText>
                 ) : null}
@@ -87,7 +104,11 @@ export default function NpcScreen() {
         ) : (
           // 住人が未登録の街。メッセージは既定の住人が代わりに届ける（要件7.1）
           <View style={styles.card}>
-            <ThemedText type="small" themeColor="textSecondary" style={styles.desc}>
+            <ThemedText
+              type="small"
+              themeColor="textSecondary"
+              style={styles.desc}
+            >
               この街の住人は、まだ姿を見せていません。夜のメッセージは、ほかの街の住人がそっと届けています。
             </ThemedText>
           </View>
@@ -104,7 +125,11 @@ export default function NpcScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1 },
   center: { flex: 1, alignItems: "center", justifyContent: "center" },
-  content: { padding: Spacing.four, paddingBottom: Spacing.six, gap: Spacing.three },
+  content: {
+    padding: Spacing.four,
+    paddingBottom: Spacing.six,
+    gap: Spacing.three,
+  },
   intro: { marginBottom: Spacing.one, lineHeight: 20 },
   note: { marginTop: Spacing.one, lineHeight: 20 },
   card: {

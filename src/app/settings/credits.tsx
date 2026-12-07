@@ -36,7 +36,10 @@ export default function CreditsScreen() {
 
   return (
     <ThemedView style={styles.container}>
-      <ScrollView contentContainerStyle={styles.scroll}>
+      <ScrollView
+        contentInsetAdjustmentBehavior="automatic"
+        contentContainerStyle={styles.scroll}
+      >
         {loading ? (
           <ActivityIndicator style={styles.loader} />
         ) : (

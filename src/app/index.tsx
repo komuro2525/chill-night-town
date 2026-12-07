@@ -1570,10 +1570,11 @@ function TownBackground({
   /** 背景のタップ（鑑賞モードからの復帰に使う） */
   onTap?: () => void;
 }) {
-  // 動画は実寸を取得できないため登録値を使う。静止画は素材から実寸を取る
+  // 動画は登録値を使い、静止画は素材から実寸を取得する
   const resolved = RNImage.resolveAssetSource(art);
-  const intrinsicWidth = video?.width ?? resolved.width;
-  const intrinsicHeight = video?.height ?? resolved.height;
+
+  const intrinsicWidth = video?.width ?? resolved?.width ?? 1920;
+  const intrinsicHeight = video?.height ?? resolved?.height ?? 1080;
 
   return (
     <PannableBackdrop
@@ -1585,7 +1586,7 @@ function TownBackground({
         <TownVideoBackdrop video={video} poster={art} />
       ) : (
         <Image
-          source={art}
+          source={art as number}
           style={StyleSheet.absoluteFill}
           contentFit="cover"
         />
@@ -1633,6 +1634,9 @@ function DevPanel({
     }
   }
 
+  /*testボタン出したいときは　<ThemedText type="small" style={styles.devToggleText}>
+          {open ? "×" : "test"}
+        </ThemedText>*/
   return (
     <View style={styles.devArea} pointerEvents="box-none">
       {/* 開閉の入口。閉じているあいだは画面左端にこの丸だけが出る */}
@@ -1641,9 +1645,11 @@ function DevPanel({
         style={styles.devToggle}
         accessibilityLabel="開発用メニューの開閉"
       >
-        <ThemedText type="small" style={styles.devToggleText}>
-          {open ? "×" : "test"}
-        </ThemedText>
+        {open ? (
+          <ThemedText type="small" style={styles.devToggleText}>
+            ×
+          </ThemedText>
+        ) : null}
       </Pressable>
 
       {!open ? null : (
@@ -1854,8 +1860,8 @@ const styles = StyleSheet.create({
     height: 40,
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.5)",
-    backgroundColor: "rgba(0,0,0,0.55)",
+    borderColor: "transparent", //"rgba(255,255,255,0.5)" testボタンを透明にしていaccessibilityLabelる戻すときはこの色を使って
+    backgroundColor: "transparent", //"rgba(0,0,0,0.55)"
     alignItems: "center",
     justifyContent: "center",
   },

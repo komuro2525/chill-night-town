@@ -1,9 +1,20 @@
 import { Ionicons } from "@expo/vector-icons";
 import { useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
-import { ActivityIndicator, Alert, Pressable, ScrollView, StyleSheet, View } from "react-native";
+import {
+  ActivityIndicator,
+  Alert,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  View,
+} from "react-native";
 
-import { EditFieldModal, SettingRow, SettingSection } from "@/components/settings-ui";
+import {
+  EditFieldModal,
+  SettingRow,
+  SettingSection,
+} from "@/components/settings-ui";
 import { ThemedText } from "@/components/themed-text";
 import { ThemedView } from "@/components/themed-view";
 import { LIMITS } from "@/constants/domain";
@@ -130,7 +141,10 @@ export default function TagsScreen() {
 
   return (
     <ThemedView style={styles.container}>
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView
+        contentInsetAdjustmentBehavior="automatic"
+        contentContainerStyle={styles.content}
+      >
         {/* 追加。選択（まとめて削除）モード中は隠す。上限時は押せないようにして理由を添える */}
         {!selecting ? (
           <SettingSection>
@@ -141,7 +155,11 @@ export default function TagsScreen() {
               disabled={atLimit}
               right={
                 !atLimit ? (
-                  <Ionicons name="add" size={22} color="rgba(255,255,255,0.9)" />
+                  <Ionicons
+                    name="add"
+                    size={22}
+                    color="rgba(255,255,255,0.9)"
+                  />
                 ) : undefined
               }
               note={
@@ -171,7 +189,9 @@ export default function TagsScreen() {
                   label={tag.name}
                   hideChevron={selecting}
                   onPress={
-                    selecting ? () => toggleSelect(tag.id) : () => setRenaming(tag)
+                    selecting
+                      ? () => toggleSelect(tag.id)
+                      : () => setRenaming(tag)
                   }
                   right={
                     selecting ? (
@@ -229,7 +249,11 @@ export default function TagsScreen() {
             </SettingSection>
           ) : (
             <SettingSection>
-              <SettingRow first label="複数選択して削除" onPress={enterSelection} />
+              <SettingRow
+                first
+                label="複数選択して削除"
+                onPress={enterSelection}
+              />
             </SettingSection>
           )
         ) : null}

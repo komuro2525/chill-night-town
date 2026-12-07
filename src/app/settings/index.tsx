@@ -1,6 +1,14 @@
 import { useRouter } from "expo-router";
 import { useState } from "react";
-import { ActivityIndicator, Alert, Pressable, ScrollView, StyleSheet, Switch, View } from "react-native";
+import {
+  ActivityIndicator,
+  Alert,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Switch,
+  View,
+} from "react-native";
 
 import {
   EditFieldModal,
@@ -15,7 +23,12 @@ import { Spacing } from "@/constants/theme";
 import { useAudio, type SoundCategory } from "@/contexts/AudioContext";
 import { useSettings } from "@/contexts/SettingsContext";
 import { useTimer } from "@/contexts/TimerContext";
-import { growthRepo, maintenanceRepo, townProgressRepo, userRepo } from "@/db/repositories";
+import {
+  growthRepo,
+  maintenanceRepo,
+  townProgressRepo,
+  userRepo,
+} from "@/db/repositories";
 import type { GrowthMethod } from "@/db/types";
 import { useTheme } from "@/hooks/use-theme";
 import { formatMinutes } from "@/lib/study-day";
@@ -42,7 +55,9 @@ export default function SettingsScreen() {
   // 音量の変更（10.4）。保存したうえで、その音量が分かるようプレビュー音を鳴らす。
   // タイマー稼働中も変更できる（判定・記録に影響しないため）
   function handleVolumeChange(category: SoundCategory, value: number) {
-    void audio.setVolume(category, value).then(() => audio.playPreview(category));
+    void audio
+      .setVolume(category, value)
+      .then(() => audio.playPreview(category));
   }
 
   const [editing, setEditing] = useState<"nickname" | "goal" | null>(null);
@@ -104,20 +119,32 @@ export default function SettingsScreen() {
   }
 
   // プロジェクト型に切り替えるときの目標時間確定。目標を保存→方式切替→レベル再判定。
-  async function confirmProjectTarget(hoursText: string): Promise<string | void> {
+  async function confirmProjectTarget(
+    hoursText: string,
+  ): Promise<string | void> {
     // 街が読めていないまま黙って閉じると、方式が習慣型のままなのに切り替わったように見える。
     // 文言を返して閉じずに知らせる（EditFieldModal の非同期エラーの作法）
     if (!user || !selectedTown) return "街の情報を読み込めませんでした";
     const minutes = Number(hoursText.trim()) * 60;
-    await townProgressRepo.updateProjectTargetMinutes(selectedTown.town.id, minutes);
+    await townProgressRepo.updateProjectTargetMinutes(
+      selectedTown.town.id,
+      minutes,
+    );
     await userRepo.updateGrowthMethod("project");
-    await growthRepo.recomputeTownLevel(user.id, selectedTown.town.id, "project");
+    await growthRepo.recomputeTownLevel(
+      user.id,
+      selectedTown.town.id,
+      "project",
+    );
     await reload();
   }
 
   return (
     <ThemedView style={styles.container}>
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView
+        contentInsetAdjustmentBehavior="automatic"
+        contentContainerStyle={styles.content}
+      >
         {/* プロフィール */}
         <SettingSection title="プロフィール">
           <SettingRow
@@ -260,7 +287,10 @@ export default function SettingsScreen() {
               />
             }
           />
-          <SettingRow label="マイタグの管理" onPress={() => router.push("/settings/tags")} />
+          <SettingRow
+            label="マイタグの管理"
+            onPress={() => router.push("/settings/tags")}
+          />
         </SettingSection>
 
         {/* 表示（要件10.11）。記録・判定に影響しないため稼働中も変更可 */}
@@ -336,7 +366,6 @@ export default function SettingsScreen() {
         </SettingSection>
       </ScrollView>
 
-
       {/* ニックネーム編集 */}
       <EditFieldModal
         visible={editing === "nickname"}
@@ -375,7 +404,9 @@ export default function SettingsScreen() {
         description={`${PROJECT_TARGET.HOURS.MIN}〜${PROJECT_TARGET.HOURS.MAX}時間。この時間の達成で街が完成します。`}
         initialValue={
           selectedTown?.progress.project_target_minutes != null
-            ? String(Math.round(selectedTown.progress.project_target_minutes / 60))
+            ? String(
+                Math.round(selectedTown.progress.project_target_minutes / 60),
+              )
             : ""
         }
         placeholder="例: 10"
@@ -403,17 +434,25 @@ function Segmented<T extends string>({
 }) {
   const theme = useTheme();
   return (
-    <View style={[styles.segment, { backgroundColor: theme.backgroundSelected }]}>
+    <View
+      style={[styles.segment, { backgroundColor: theme.backgroundSelected }]}
+    >
       {options.map((opt) => {
         const active = opt.value === value;
         return (
           <Pressable
             key={opt.value}
             onPress={() => !disabled && onChange(opt.value)}
-            style={[styles.segItem, active && { backgroundColor: theme.background }]}
+            style={[
+              styles.segItem,
+              active && { backgroundColor: theme.background },
+            ]}
             accessibilityState={{ selected: active }}
           >
-            <ThemedText type="small" themeColor={active ? "text" : "textSecondary"}>
+            <ThemedText
+              type="small"
+              themeColor={active ? "text" : "textSecondary"}
+            >
               {opt.label}
             </ThemedText>
           </Pressable>

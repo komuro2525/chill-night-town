@@ -56,7 +56,11 @@ const GENRES: { value: BgmGenreFilter; label: string }[] = [
 const DANGER = "rgba(255,120,120,0.95)";
 
 /** 「…」メニューの対象（一覧の曲・プレイリストのエントリで共通に使う） */
-type MenuTarget = { track: AmbientSound; isFavorite: boolean; inPlaylist: boolean };
+type MenuTarget = {
+  track: AmbientSound;
+  isFavorite: boolean;
+  inPlaylist: boolean;
+};
 
 /** 秒を m:ss へ整形する（負・非数は0扱い） */
 function formatTime(sec: number): string {
@@ -92,7 +96,9 @@ export default function PlaylistScreen() {
   }
 
   // お気に入りの追加/解除を知らせるトースト（少し出してフェードで消す）
-  const [toast, setToast] = useState<{ text: string; added: boolean } | null>(null);
+  const [toast, setToast] = useState<{ text: string; added: boolean } | null>(
+    null,
+  );
   // useRef(...).current はレンダー中の ref 参照になり React Compiler が扱えない。
   // 遅延初期化の useState なら生成は初回だけで、setter を呼ばないので再描画も起きない
   const [toastOpacity] = useState(() => new Animated.Value(0));
@@ -216,14 +222,16 @@ export default function PlaylistScreen() {
   function handleAdd(target: MenuTarget) {
     if (target.inPlaylist) {
       Alert.alert("この曲はすでにプレイリスト内にあります。", undefined, [
-        { text: "もう一度追加", onPress: () => void doAddToPlaylist(target.track.id) },
+        {
+          text: "もう一度追加",
+          onPress: () => void doAddToPlaylist(target.track.id),
+        },
         { text: "スキップ", style: "cancel" },
       ]);
     } else {
       void doAddToPlaylist(target.track.id);
     }
   }
-
 
   // ドラッグ並び替えの確定（要件9: 3本線ドラッグ）。エントリ単位で position を振り直す
   async function onDragEnd(data: PlaylistItem[]) {
@@ -243,7 +251,9 @@ export default function PlaylistScreen() {
 
   function toggleSelect(entryId: number) {
     setSelectedIds((prev) =>
-      prev.includes(entryId) ? prev.filter((x) => x !== entryId) : [...prev, entryId],
+      prev.includes(entryId)
+        ? prev.filter((x) => x !== entryId)
+        : [...prev, entryId],
     );
   }
 
@@ -395,7 +405,10 @@ export default function PlaylistScreen() {
       <View style={styles.playRow}>
         <Pressable
           onPress={() => audio.startBgm()}
-          style={({ pressed }) => [styles.playButton, pressed && styles.pressed]}
+          style={({ pressed }) => [
+            styles.playButton,
+            pressed && styles.pressed,
+          ]}
           accessibilityLabel="このソースを再生"
         >
           <Ionicons name="play" size={18} color="#05070f" />
@@ -443,7 +456,9 @@ export default function PlaylistScreen() {
                   <Ionicons
                     name="trash-outline"
                     size={20}
-                    color={selectedIds.length > 0 ? DANGER : "rgba(255,255,255,0.25)"}
+                    color={
+                      selectedIds.length > 0 ? DANGER : "rgba(255,255,255,0.25)"
+                    }
                   />
                 </Pressable>
               ) : null}
@@ -622,7 +637,11 @@ function NowPlayingBar() {
         style={({ pressed }) => [styles.nowPlayBtn, pressed && styles.pressed]}
         accessibilityLabel={bgmPlaying ? "一時停止" : "再生"}
       >
-        <Ionicons name={bgmPlaying ? "pause" : "play"} size={20} color="#05070f" />
+        <Ionicons
+          name={bgmPlaying ? "pause" : "play"}
+          size={20}
+          color="#05070f"
+        />
       </Pressable>
       <View style={styles.nowInfo}>
         <Text style={styles.nowTitle} numberOfLines={1}>
@@ -645,7 +664,9 @@ function NowPlayingBar() {
         />
         <View style={styles.timeRow}>
           <Text style={styles.timeText}>{formatTime(shown)}</Text>
-          <Text style={styles.timeText}>-{formatTime(bgmDurationSec - shown)}</Text>
+          <Text style={styles.timeText}>
+            -{formatTime(bgmDurationSec - shown)}
+          </Text>
         </View>
       </View>
     </View>
