@@ -35,7 +35,6 @@ type TownVideoSet = Partial<Record<TimeOfDay, LevelVideo>>;
 
 const TOWN_VIDEO: Record<string, TownVideoSet> = {
   nightTown: {
-    // いずれも 1280×720。静止画（1672×941）と同じ16:9のため可動域は一致する
     night: {
       1: [
         {
@@ -51,7 +50,6 @@ const TOWN_VIDEO: Record<string, TownVideoSet> = {
           height: 720,
         },
       ],
-      // Lv.3 は流れ星の動きだけが違う2パターン。学習日ごとにどちらかを流す
       3: [
         {
           source: require("@/assets/home/nightTown/night/mp4/nightTown_night_lv3_1.mp4"),
@@ -79,9 +77,6 @@ const TOWN_VIDEO: Record<string, TownVideoSet> = {
         },
       ],
     },
-    // 深夜は海面の月光が静かに揺れるだけ（流れ星・猫は動かさない）。
-    // 8秒ループでは目を引く動きほど繰り返しに気づかれるため、動きを1つに絞る。
-    // 同じ理由でパターン違いも作らない（差が分からないため）
     latenight: {
       1: [
         {
@@ -104,7 +99,6 @@ const TOWN_VIDEO: Record<string, TownVideoSet> = {
           height: 720,
         },
       ],
-      // Lv.4 のみ動きの違う2パターン。学習日ごとにどちらかを流す
       4: [
         {
           source: require("@/assets/home/nightTown/latenight/mp4/nightTown_latenight_lv4_1.mp4"),
@@ -126,12 +120,233 @@ const TOWN_VIDEO: Record<string, TownVideoSet> = {
       ],
     },
   },
-  // snowTown（雪国）。夜の Lv.5 のみ。1280×720（静止画 1670×942 と同じ16:9）
-  snowTown: {
+  castleTown: {
     night: {
+      1: [
+        {
+          source: require("@/assets/home/castleTown/night/mp4/castleTown_night_lv1.mp4"),
+          width: 1280,
+          height: 720,
+        },
+      ],
+      2: [
+        {
+          source: require("@/assets/home/castleTown/night/mp4/castleTown_night_lv2.mp4"),
+          width: 1280,
+          height: 720,
+        },
+      ],
+      3: [
+        {
+          source: require("@/assets/home/castleTown/night/mp4/castleTown_night_lv3.mp4"),
+          width: 1280,
+          height: 720,
+        },
+      ],
+      4: [
+        {
+          source: require("@/assets/home/castleTown/night/mp4/castleTown_night_lv4.mp4"),
+          width: 1280,
+          height: 720,
+        },
+      ],
       5: [
         {
-          source: require("@/assets/home/snowTown/night/mp4/snowTown_night_lv5.mp4"),
+          source: require("@/assets/home/castleTown/night/mp4/castleTown_night_lv5.mp4"),
+          width: 1280,
+          height: 720,
+        },
+      ],
+    },
+    latenight: {
+      1: [
+        {
+          source: require("@/assets/home/castleTown/latenight/mp4/castleTown_latenight_lv1.mp4"),
+          width: 1280,
+          height: 720,
+        },
+      ],
+      2: [
+        {
+          source: require("@/assets/home/castleTown/latenight/mp4/castleTown_latenight_lv2.mp4"),
+          width: 1280,
+          height: 720,
+        },
+      ],
+      3: [
+        {
+          source: require("@/assets/home/castleTown/latenight/mp4/castleTown_latenight_lv3.mp4"),
+          width: 1280,
+          height: 720,
+        },
+      ],
+      4: [
+        {
+          source: require("@/assets/home/castleTown/latenight/mp4/castleTown_latenight_lv4.mp4"),
+          width: 1280,
+          height: 720,
+        },
+      ],
+      5: [
+        {
+          source: require("@/assets/home/castleTown/latenight/mp4/castleTown_latenight_lv5.mp4"),
+          width: 1280,
+          height: 720,
+        },
+      ],
+    },
+  },
+  starHill: {
+    night: {
+      1: [
+        {
+          source: require("@/assets/home/starHill/night/mp4/starHill_night_lv1.mp4"),
+          width: 1280,
+          height: 720,
+        },
+      ],
+      2: [
+        {
+          source: require("@/assets/home/starHill/night/mp4/starHill_night_lv2.mp4"),
+          width: 1280,
+          height: 720,
+        },
+      ],
+      3: [
+        {
+          source: require("@/assets/home/starHill/night/mp4/starHill_night_lv3.mp4"),
+          width: 1280,
+          height: 720,
+        },
+      ],
+      4: [
+        {
+          source: require("@/assets/home/starHill/night/mp4/starHill_night_lv4.mp4"),
+          width: 1280,
+          height: 720,
+        },
+      ],
+      5: [
+        {
+          source: require("@/assets/home/starHill/night/mp4/starHill_night_lv5.mp4"),
+          width: 1280,
+          height: 720,
+        },
+      ],
+    },
+    latenight: {
+      1: [
+        {
+          source: require("@/assets/home/starHill/latenight/mp4/starHill_latenight_lv1.mp4"),
+          width: 1280,
+          height: 720,
+        },
+      ],
+      2: [
+        {
+          source: require("@/assets/home/starHill/latenight/mp4/starHill_latenight_lv2.mp4"),
+          width: 1280,
+          height: 720,
+        },
+      ],
+      3: [
+        {
+          source: require("@/assets/home/starHill/latenight/mp4/starHill_latenight_lv3.mp4"),
+          width: 1280,
+          height: 720,
+        },
+      ],
+      4: [
+        {
+          source: require("@/assets/home/starHill/latenight/mp4/starHill_latenight_lv4.mp4"),
+          width: 1280,
+          height: 720,
+        },
+      ],
+      5: [
+        {
+          source: require("@/assets/home/starHill/latenight/mp4/starHill_latenight_lv5.mp4"),
+          width: 1280,
+          height: 720,
+        },
+      ],
+    },
+  },
+  snowTown: {
+    night: {
+      1: [
+        {
+          source: require("@/assets/home/snowTown/night/mp4/snowTown_night_lv1.mp4"),
+          width: 1280,
+          height: 720,
+        },
+      ],
+      2: [
+        {
+          source: require("@/assets/home/snowTown/night/mp4/snowTown_night_lv2.mp4"),
+          width: 1280,
+          height: 720,
+        },
+      ],
+      3: [
+        {
+          source: require("@/assets/home/snowTown/night/mp4/snowTown_night_lv3.mp4"),
+          width: 1280,
+          height: 720,
+        },
+      ],
+      4: [
+        {
+          source: require("@/assets/home/snowTown/night/mp4/snowTown_night_lv4_1.mp4"),
+          width: 1280,
+          height: 720,
+        },
+
+        {
+          source: require("@/assets/home/snowTown/night/mp4/snowTown_night_lv4_2.mp4"),
+          width: 1280,
+          height: 720,
+        },
+      ],
+      5: [
+        {
+          source: require("@/assets/home/snowTown/night/mp4/snowTown_night_lv5_1.mp4"),
+          width: 1280,
+          height: 720,
+        },
+
+        {
+          source: require("@/assets/home/snowTown/night/mp4/snowTown_night_lv5_2.mp4"),
+          width: 1280,
+          height: 720,
+        },
+      ],
+    },
+    //lv1と4だけ
+    latenight: {
+      2: [
+        {
+          source: require("@/assets/home/snowTown/latenight/mp4/snowTown_latenight_lv2.mp4"),
+          width: 1280,
+          height: 720,
+        },
+      ],
+      3: [
+        {
+          source: require("@/assets/home/snowTown/latenight/mp4/snowTown_latenight_lv3.mp4"),
+          width: 1280,
+          height: 720,
+        },
+      ],
+      5: [
+        {
+          source: require("@/assets/home/snowTown/latenight/mp4/snowTown_latenight_lv5_1.mp4"),
+          width: 1280,
+          height: 720,
+        },
+
+        {
+          source: require("@/assets/home/snowTown/latenight/mp4/snowTown_latenight_lv5_2.mp4"),
           width: 1280,
           height: 720,
         },

@@ -1,6 +1,12 @@
 import { Image } from "expo-image";
 import { useCallback, useEffect, useState } from "react";
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from "react-native";
+import {
+  ActivityIndicator,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  View,
+} from "react-native";
 
 import { LevelBadge } from "@/components/level-badge";
 import { EditFieldModal, SettingRow } from "@/components/settings-ui";
@@ -22,7 +28,6 @@ import { validateProjectTargetHours } from "@/lib/validation";
 // 街の切り替え（稼働中不可）／サブタイトル編集（稼働中も可）／
 // プロジェクト型の目標学習時間の設定・変更（稼働中不可）。
 // 育成進捗（レベル・累計・経験値）は街ごとに個別保持され、切り替えでは失われない。
-
 
 type Editing =
   | { kind: "subtitle"; townId: number; current: string }
@@ -93,9 +98,16 @@ export default function TownsScreen() {
 
   return (
     <ThemedView style={styles.container}>
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView
+        contentInsetAdjustmentBehavior="automatic"
+        contentContainerStyle={styles.content}
+      >
         {running ? (
-          <ThemedText type="small" themeColor="textSecondary" style={styles.notice}>
+          <ThemedText
+            type="small"
+            themeColor="textSecondary"
+            style={styles.notice}
+          >
             学習中は街を切り替えできません。サブタイトルの編集はできます。
           </ThemedText>
         ) : null}
@@ -111,10 +123,17 @@ export default function TownsScreen() {
               <Pressable
                 onPress={() => void selectTown(town.id, selectable)}
                 disabled={!selectable || running}
-                style={({ pressed }) => [styles.art, pressed && selectable && styles.pressed]}
+                style={({ pressed }) => [
+                  styles.art,
+                  pressed && selectable && styles.pressed,
+                ]}
               >
                 {art ? (
-                  <Image source={art} style={StyleSheet.absoluteFill} contentFit="cover" />
+                  <Image
+                    source={art}
+                    style={StyleSheet.absoluteFill}
+                    contentFit="cover"
+                  />
                 ) : (
                   <View style={[StyleSheet.absoluteFill, styles.placeholder]}>
                     <ThemedText type="small" themeColor="textSecondary">
@@ -125,10 +144,16 @@ export default function TownsScreen() {
 
                 {/* 上段: レベル（左）・選択状態（右） */}
                 <View style={styles.artTop} pointerEvents="none">
-                  {hasArt ? <LevelBadge level={progress.current_level} /> : <View />}
+                  {hasArt ? (
+                    <LevelBadge level={progress.current_level} />
+                  ) : (
+                    <View />
+                  )}
                   {selected ? (
                     <View style={styles.selectedPill}>
-                      <ThemedText style={styles.selectedText}>選択中</ThemedText>
+                      <ThemedText style={styles.selectedText}>
+                        選択中
+                      </ThemedText>
                     </View>
                   ) : null}
                 </View>
@@ -136,11 +161,15 @@ export default function TownsScreen() {
                 {/* 下段: 街名（サブタイトル）・操作ヒント */}
                 <View style={styles.artBottom} pointerEvents="none">
                   <ThemedText style={styles.townName} numberOfLines={1}>
-                    {progress.subtitle ? `${town.name}（${progress.subtitle}）` : town.name}
+                    {progress.subtitle
+                      ? `${town.name}（${progress.subtitle}）`
+                      : town.name}
                   </ThemedText>
                   {hasArt && !selected ? (
                     <ThemedText style={styles.hint}>
-                      {running ? "学習中は切り替えできません" : "タップして選ぶ"}
+                      {running
+                        ? "学習中は切り替えできません"
+                        : "タップして選ぶ"}
                     </ThemedText>
                   ) : null}
                 </View>
@@ -148,41 +177,49 @@ export default function TownsScreen() {
 
               {/* 操作: サブタイトル・（プロジェクト型のみ）目標時間。準備中の街は操作しない */}
               {hasArt ? (
-              <View style={styles.footer}>
-                <SettingRow
-                  first
-                  label="サブタイトル"
-                  value={progress.subtitle ?? "（未設定）"}
-                  onPress={() =>
-                    setEditing({ kind: "subtitle", townId: town.id, current: progress.subtitle ?? "" })
-                  }
-                />
-                {isProject ? (
+                <View style={styles.footer}>
                   <SettingRow
-                    label="目標学習時間"
-                    value={
-                      progress.project_target_minutes != null
-                        ? formatMinutes(progress.project_target_minutes)
-                        : "未設定"
+                    first
+                    label="サブタイトル"
+                    value={progress.subtitle ?? "（未設定）"}
+                    onPress={() =>
+                      setEditing({
+                        kind: "subtitle",
+                        townId: town.id,
+                        current: progress.subtitle ?? "",
+                      })
                     }
-                    onPress={
-                      running
-                        ? undefined
-                        : () =>
-                            setEditing({
-                              kind: "target",
-                              townId: town.id,
-                              current:
-                                progress.project_target_minutes != null
-                                  ? String(Math.round(progress.project_target_minutes / 60))
-                                  : "",
-                            })
-                    }
-                    disabled={running}
-                    note={running ? "学習中は変更できません" : undefined}
                   />
-                ) : null}
-              </View>
+                  {isProject ? (
+                    <SettingRow
+                      label="目標学習時間"
+                      value={
+                        progress.project_target_minutes != null
+                          ? formatMinutes(progress.project_target_minutes)
+                          : "未設定"
+                      }
+                      onPress={
+                        running
+                          ? undefined
+                          : () =>
+                              setEditing({
+                                kind: "target",
+                                townId: town.id,
+                                current:
+                                  progress.project_target_minutes != null
+                                    ? String(
+                                        Math.round(
+                                          progress.project_target_minutes / 60,
+                                        ),
+                                      )
+                                    : "",
+                              })
+                      }
+                      disabled={running}
+                      note={running ? "学習中は変更できません" : undefined}
+                    />
+                  ) : null}
+                </View>
               ) : null}
             </View>
           );
@@ -199,7 +236,8 @@ export default function TownsScreen() {
         maxLength={LIMITS.SUBTITLE_MAX}
         onCancel={() => setEditing(null)}
         onSubmit={(v) => {
-          if (editing?.kind === "subtitle") return saveSubtitle(editing.townId, v);
+          if (editing?.kind === "subtitle")
+            return saveSubtitle(editing.townId, v);
         }}
       />
 
@@ -225,7 +263,11 @@ export default function TownsScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1 },
   center: { flex: 1, alignItems: "center", justifyContent: "center" },
-  content: { padding: Spacing.four, paddingBottom: Spacing.six, gap: Spacing.four },
+  content: {
+    padding: Spacing.four,
+    paddingBottom: Spacing.six,
+    gap: Spacing.four,
+  },
   notice: { marginBottom: Spacing.one },
   card: {
     borderRadius: 14,
