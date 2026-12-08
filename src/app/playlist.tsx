@@ -29,6 +29,7 @@ import type {
 } from "@/db/repositories/playlistRepo";
 import type { AmbientSound, BgmGenreFilter, BgmSource } from "@/db/types";
 import { validatePlaylistName } from "@/lib/validation";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 // 音楽プレイリスト画面（要件9・音楽プレイリスト）。ミニプレイヤーの曲名タップで開く。
 //
@@ -70,6 +71,8 @@ function formatTime(sec: number): string {
 }
 
 export default function PlaylistScreen() {
+  const insets = useSafeAreaInsets();
+  const headerHeight = insets.top + 44; //44 は標準ヘッダーの高さの目安
   const { user } = useSettings();
   const audio = useAudio();
   const [library, setLibrary] = useState<LibraryTrack[]>([]);
@@ -341,14 +344,16 @@ export default function PlaylistScreen() {
 
   if (loading) {
     return (
-      <View style={[styles.container, styles.center]}>
+      <View
+        style={[styles.container, styles.center, { paddingTop: headerHeight }]}
+      >
         <ActivityIndicator color="#ffffff" />
       </View>
     );
   }
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, { paddingTop: headerHeight }]}>
       {/* ソース切替 */}
       <View style={styles.segment}>
         {SOURCES.map((s) => {
