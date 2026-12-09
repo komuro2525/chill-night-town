@@ -74,7 +74,7 @@ export function LandscapeHome({
         />
       ) : art ? (
         <Image
-          source={art}
+          source={art as number}
           style={StyleSheet.absoluteFill}
           contentFit={CONTENT_FIT}
         />

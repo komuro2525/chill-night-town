@@ -26,7 +26,7 @@ export function TownVideoBackdrop({
     <>
       {poster ? (
         <Image
-          source={poster}
+          source={poster as number}
           style={StyleSheet.absoluteFill}
           contentFit={contentFit}
         />
