@@ -160,6 +160,8 @@ export type SfxKey =
   | "break_notice"
   /** ポモドーロの作業⇄休憩の切り替わり（要件3.1）。控えめな音 */
   | "pomodoro_phase"
+  /** ポモドーロで休憩が終わり、作業に戻るとき（要件3.1） */
+  | "pomodoro_work"
   /** UI操作音（要件9） */
   | "ui_tap";
 
@@ -172,6 +174,8 @@ export type SfxKey =
 const SFX: Partial<Record<SfxKey, AudioSource>> = {
   bell: require("@/assets/audio/ambient/The sound of the bell.mp3"),
   break_notice: require("@/assets/audio/ambient/test_目標達成.mp3"),
+  pomodoro_phase: require("@/assets/audio/sfx/pomodoro_break.mp3"),
+  pomodoro_work: require("@/assets/audio/sfx/pomodoro_work.mp3"),
 };
 
 /** BGMの音源（未登録なら undefined） */

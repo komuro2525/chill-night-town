@@ -2,7 +2,11 @@ import { useEffect, useRef } from "react";
 
 import type { ActiveSession } from "@/db/types";
 import { useAppNow } from "@/lib/clock";
-import { getElapsedSeconds, getPomodoroPhase } from "@/lib/timer";
+import {
+  getElapsedSeconds,
+  getPomodoroPhase,
+  type PomodoroPhase,
+} from "@/lib/timer";
 
 // ポモドーロのフェーズ切替の見張り（要件3.1）。
 //
@@ -24,8 +28,8 @@ export function PomodoroPhaseWatcher({
   onPhaseChange,
 }: {
   session: ActiveSession;
-  /** 作業⇄休憩が切り替わった時に呼ぶ（効果音の再生に使う） */
-  onPhaseChange: () => void;
+  /** 作業⇄休憩が切り替わった時に呼ぶ。引数は切り替わった先の種類 */
+  onPhaseChange: (kind: PomodoroPhase["kind"]) => void;
 }) {
   const now = useAppNow(1000);
   // 直前のフェーズ。初期値は現在フェーズにしておき、開始直後には鳴らさない
@@ -48,7 +52,7 @@ export function PomodoroPhaseWatcher({
     // 念のため、完了フェーズから抜ける方向（通常は起きない）も鳴らさない
     if (prev.endsWith("-done")) return;
 
-    onPhaseChange();
+    onPhaseChange(key.split("-")[0] as PomodoroPhase["kind"]);
   }, [session, now, onPhaseChange]);
 
   return null;

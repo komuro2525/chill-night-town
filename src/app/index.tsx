@@ -1054,7 +1054,9 @@ export default function HomeScreen() {
       {timer.session && timer.session.timer_mode === "pomodoro" ? (
         <PomodoroPhaseWatcher
           session={timer.session}
-          onPhaseChange={() => audio.playSfx("pomodoro_phase")}
+          onPhaseChange={(kind) =>
+            audio.playSfx(kind === "break" ? "pomodoro_phase" : "pomodoro_work")
+          }
         />
       ) : null}
 
