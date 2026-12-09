@@ -4,11 +4,11 @@ import { useEffect, useState } from "react";
 import {
   ActivityIndicator,
   Alert,
-  Image as RNImage,
   KeyboardAvoidingView,
   Modal,
   Platform,
   Pressable,
+  Image as RNImage,
   ScrollView,
   StyleSheet,
   Switch,
@@ -43,8 +43,8 @@ import type { Town } from "@/db/types";
 import { useTheme } from "@/hooks/use-theme";
 import { getTimeOfDay } from "@/lib/background-schedule";
 import { useAppNow } from "@/lib/clock";
-import { ensureNotificationPermission } from "@/lib/notifications";
 import { refreshNotifications } from "@/lib/notification-sync";
+import { ensureNotificationPermission } from "@/lib/notifications";
 import {
   validateDailyGoalMinutes,
   validateNickname,
@@ -333,7 +333,11 @@ function TownCard({
     >
       {art ? (
         <Pressable style={StyleSheet.absoluteFill} onPress={onSelect}>
-          <Image source={art} style={StyleSheet.absoluteFill} contentFit="cover" />
+          <Image
+            source={art as number}
+            style={StyleSheet.absoluteFill}
+            contentFit="cover"
+          />
         </Pressable>
       ) : (
         <View style={[StyleSheet.absoluteFill, styles.placeholder]}>
@@ -345,7 +349,11 @@ function TownCard({
 
       {/* 下部に街名（可読性のため半透明の帯） */}
       <View style={styles.nameOverlay} pointerEvents="none">
-        <ThemedText type="smallBold" style={styles.overlayText} numberOfLines={1}>
+        <ThemedText
+          type="smallBold"
+          style={styles.overlayText}
+          numberOfLines={1}
+        >
           {town.name}
         </ThemedText>
       </View>
@@ -375,7 +383,13 @@ function TownCard({
 }
 
 // 拡大（全画面）アイコンを4隅のコーナーブラケットで描画する（画像アセット不要）。
-function ExpandIcon({ color = "#ffffff", size = 16 }: { color?: string; size?: number }) {
+function ExpandIcon({
+  color = "#ffffff",
+  size = 16,
+}: {
+  color?: string;
+  size?: number;
+}) {
   const bracket = size * 0.4;
   const thickness = 2;
   return (
@@ -456,11 +470,11 @@ function TownPreviewModal({
   // これを使って「拡大中に動かせる範囲（可動域）」を算出し、端で止める。
   const { width: winW, height: winH } = useWindowDimensions();
   const resolved = art ? RNImage.resolveAssetSource(art) : null;
-  const baseFit = resolved
-    ? Math.min(winW / resolved.width, winH / resolved.height)
-    : 1;
-  const dispW = resolved ? resolved.width * baseFit : winW;
-  const dispH = resolved ? resolved.height * baseFit : winH;
+  const imgW = resolved?.width ?? winW;
+  const imgH = resolved?.height ?? winH;
+  const baseFit = Math.min(winW / imgW, winH / imgH);
+  const dispW = imgW * baseFit;
+  const dispH = imgH * baseFit;
 
   const scale = useSharedValue(1);
   const savedScale = useSharedValue(1);
@@ -561,7 +575,7 @@ function TownPreviewModal({
                 style={[{ width: dispW, height: dispH }, animatedStyle]}
               >
                 <Image
-                  source={art}
+                  source={art as number}
                   style={StyleSheet.absoluteFill}
                   contentFit="cover"
                 />
