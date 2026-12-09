@@ -27,7 +27,9 @@ export function GrowthCardContent({
   return (
     <View style={styles.card}>
       <Text style={styles.title}>
-        {completed ? "街に、すべての灯りがともりました" : "街に灯りがひとつ増えました"}
+        {completed
+          ? "街にすべての灯りがともりました"
+          : "街に灯りがひとつ増えました"}
       </Text>
 
       <View style={styles.badge}>
@@ -36,7 +38,7 @@ export function GrowthCardContent({
 
       <Text style={styles.body}>
         {completed
-          ? `あなたの夜が、この街を最後まで育てました。\nここからも、灯りはあなたの隣にあります。`
+          ? `あなたの夜がこの街を最後まで育てました。\nこれからも灯りはあなたの隣にあります。`
           : `続けてきた夜が、少しずつ街になっています。`}
       </Text>
     </View>

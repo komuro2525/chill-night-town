@@ -47,7 +47,7 @@ export function GrowthHintCard() {
           <Text style={styles.body}>
             いまは
             <Text style={styles.emphasis}>毎日コツコツ</Text>
-            の育て方になっています。一日の目標時間を達成した夜に、街の灯りがひとつ増えていきます。
+            の育て方になっています。一日の目標時間を達成した夜に街の灯りがひとつ増えていきます。
           </Text>
           <Text style={styles.body}>
             「試験までに30時間」のように、

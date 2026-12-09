@@ -32,7 +32,7 @@ export function RestoreSessionCard({
             {formatMinutes(minutes)}の学習を記録します。
           </Text>
           <Text style={styles.note}>
-            アプリが閉じられていた間も、時間はそのまま数えています。
+            アプリが閉じられていた間も時間はそのまま数えています。
           </Text>
 
           <Pressable
