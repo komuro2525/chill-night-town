@@ -35,5 +35,7 @@ const WEATHER_TO_AMBIENT: Record<string, string> = {
   dark_night: "amb_wind", // 闇夜
   cloudy_night: "amb_wind", // 雲間の夜
   full_moon_night: "amb_insect", // 満月の夜（虫の音）
-  // 音を当てていない夜: 星空 / 月灯り / 雪明かり / 静寂 / 花火
+  snowy_night: "amb_blizzard", // 雪明かり（吹雪の音）
+  fireworks_night: "amb_fireworks", // 花火の夜
+  // 音を当てていない夜: 星空 / 月灯り / 静寂
 };

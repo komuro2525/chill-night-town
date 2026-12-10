@@ -150,6 +150,8 @@ const AMBIENT: Record<string, AudioSource> = {
   amb_thunder_rain: require("@/assets/audio/ambient/amb_thunder_rain.mp3"), // 雷入りの雨（1:02）
   amb_wind: require("@/assets/audio/ambient/amb_wind.mp3"), // 夜風（3:04）
   amb_insect: require("@/assets/audio/ambient/amb_insect.mp3"), // 虫の音（2:07）
+  amb_blizzard: require("@/assets/audio/ambient/amb_blizzard.mp3"), // 吹雪（2:00）
+  amb_fireworks: require("@/assets/audio/ambient/amb_fireworks.mp3"), // 花火（1:00）
 };
 
 /** 効果音・鐘の用途 */
